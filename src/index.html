@@ -20,8 +20,25 @@
 </head>
 <body>
    <header>
-      <img class="logo-img" src="./res/img/logo/logo-1000x1000.png" alt="AnveloMax Logo" style="height: 60px; vertical-align: middle; margin-right: 15px;">
-      <h1 class="title-1">AnveloMax - Magazin Online de Anvelope</h1>
+      <div class="header-brand">
+         <img class="logo-img" src="./res/img/logo/logo-1000x1000.png" alt="AnveloMax Logo" style="height: 60px; vertical-align: middle; margin-right: 15px;">
+         <h1 class="title-1">AnveloMax</h1>
+      </div>
+      
+      <nav class="header-nav">
+         <h1>NavBar</h1>
+         <ul>
+            <li class="dropdown">
+               <a href="#" class="dropdown-toggle">Acasa</a>
+               <ul class="dropdown-menu">
+                  <li><a href="#welcome-article">Despre noi</a></li>
+                  <li><a href="#products-area">Produse</a></li>
+                  <li><a href="#footer">Contact</a></li>
+               </ul>
+            </li>
+            <li><a href="#">Products</a></li>
+         </ul>
+      </nav>
    </header>
    
    <div class="content">
@@ -69,7 +86,7 @@
       </div>
    </div>
    
-   <footer>
+   <footer id="footer">
       <p>&copy; 2025 AnveloMax. Toate drepturile rezervate.</p>
    </footer>
 </body>

@@ -19,26 +19,62 @@ footer {
 /* #region Header */
 header {
    background-color: #2d2d2d;
-   height: 80px;
    display: flex;
-   flex-direction: row;
+   flex-direction: column;
    justify-content: center;
-   align-items: center;
-   gap: 11px;
    border-bottom: 2px solid #404040;
+   align-items: center;
 
-   .logo-img {
-      height: 62px;
+   .header-brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
+
+      .logo-img {
+         height: 62px;
+      }
+
+      .title-1 {
+         margin: 0;
+         padding: 0;
+         color: #ffffff;
+         font-size: 1.8em;
+      }
    }
 
-   .title-1 {
-      margin: 0;
-      padding: 0;
-      color: #ffffff;
-      font-size: 1.8em;
+   nav {
+      width: 100%;
+      margin: 3px 0px;
+
+      h1 {
+         margin: 0;
+         padding-left: 10px;
+         font-size: 1.4em;
+      }
+
+      ul {
+         margin: 4px 0px;
+         padding: 0 0 0 30px;
+      }
+
+      a {
+         color: #e0e0e0;
+         text-decoration: none;
+         margin: 0 15px;
+         font-size: 1.1em;
+         transition: color 0.3s ease;
+      }
+      /* Depth 0 */
+      >ul>li>a:hover {
+         color: #ffea38;
+      }
+      /* Depth 1 */
+      a:hover {
+         color: rgb(58, 207, 58);
+      }
    }
 }
-
 
 /* #endregion */
 
