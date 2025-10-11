@@ -351,6 +351,11 @@ header {
 
 }
 
+#pdf-embed-container {
+   background-color: #2a2a2a;
+   border-radius: 10px;
+   overflow: hidden;
+}
 /* #endregion */
 
 /* #region Footer */
@@ -389,5 +394,4 @@ footer {
    }
 
 }
-
 /* #endregion */
