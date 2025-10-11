@@ -234,7 +234,7 @@ header {
    border-radius: 10px;
    border: 1px solid #404040;
    line-height: 1.6;
-   
+
    >h2 {
       font-size: 1.5em;
       color: #ffea38;
@@ -243,6 +243,40 @@ header {
    >ul {
          margin: 0;
     padding: 0 20px;
+   }
+}
+#resizable-image-container {
+   background-color: #2a2a2a;
+   padding: 20px;
+   margin: 10px 0;
+   border-radius: 10px;
+   border: 1px solid #404040;
+   line-height: 1.6;
+
+   >h2 {
+      font-size: 1.5em;
+      color: #ffea38;
+      margin: 0;
+   }
+   
+   >figure {
+      margin: 0;
+      padding: 0;
+      position: relative;
+
+      img {
+         width: calc( 100% - 20px );
+         border-radius: 10px;
+      }
+      >figcaption {
+         position: absolute;
+         margin: 0;
+         background: #e17e10b3;
+         bottom: 17px;
+         right: 30px;
+         color: #ffffff;
+         padding: 10px;
+      }
    }
 }
 /* #endregion */
