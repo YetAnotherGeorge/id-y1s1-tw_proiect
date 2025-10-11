@@ -16,6 +16,7 @@
 
    <title>AnveloMax</title>
    <link rel="stylesheet" href="./styles/main.css" />
+   <link rel="stylesheet" href="./styles/common.css" />
 
 </head>
 <body>
@@ -101,7 +102,7 @@
       </div>
 
       <div id="evenimente">
-         <h2>Calendar Promotii</h2>
+         <h2 class="label-h2">Calendar Promotii</h2>
          <ul>
             <li>
                <time datetime="2025-10-10T14:00">10 Octombrie 2025, 14:00</time> -
@@ -119,7 +120,7 @@
       </div>
 
       <div id="resizable-image-container">
-         <h2>Intalneste Echipa</h2>
+         <h2 class="label-h2">Intalneste Echipa</h2>
 
          <figure>
             <picture>
@@ -132,7 +133,7 @@
       </div>
 
       <div id="yt-embed-container">
-         <h2>Video Prezentare</h2>
+         <h2 class="label-h2">Video Prezentare</h2>
 
          <div class="iframe-controls">
             <a href="https://www.youtube.com/embed/RbMLuCUGgAk" target="yt-video">Informatii utile 1</a>
@@ -142,6 +143,73 @@
          <iframe name="yt-video" src="https://www.youtube.com/embed/PfLXFHCSiwk"  
             title="Michelin Test"
             frameborder="0"></iframe>
+      </div>
+
+      <div id="schedule-container">
+         <table>
+            <caption class="label-h2">Program de Lucru AnveloMax</caption>
+            <thead>
+               <tr>
+                  <th>Zi</th>
+                  <th>Dimineață</th>
+                  <th>Pauză de prânz</th>
+                  <th>După-amiază</th>
+                  <th>Livrare in locatie</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td>Luni</td>
+                  <td>09:00 - 13:00</td>
+                  <td>13:00 - 14:00</td>
+                  <td>14:00 - 18:00</td>
+                  <td>nu</td>
+               </tr>
+               <tr>
+                  <td>Marți</td>
+                  <td>09:00 - 13:00</td>
+                  <td>13:00 - 14:00</td>
+                  <td>14:00 - 18:00</td>
+                  <td>nu</td>
+
+               </tr>
+               <tr>
+                  <td>Miercuri</td>
+                  <td>09:00 - 13:00</td>
+                  <td>13:00 - 14:00</td>
+                  <td>14:00 - 18:00</td>
+                  <td>da</td>
+               </tr>
+               <tr>
+                  <td>Joi</td>
+                  <td>09:00 - 13:00</td>
+                  <td>13:00 - 14:00</td>
+                  <td>14:00 - 18:00</td>
+                  <td>nu</td>
+               </tr>
+               <tr>
+                  <td>Vineri</td>
+                  <td>09:00 - 13:00</td>
+                  <td>13:00 - 14:00</td>
+                  <td>14:00 - 17:00</td>
+                  <td>da</td>
+               </tr>
+               <tr>
+                  <td>Sâmbătă</td>
+                  <td>10:00 - 14:00</td>
+                  <td colspan="3">-</td>
+               </tr>
+               <tr>
+                  <td>Duminică</td>
+                  <td colspan="3">-</td>
+               </tr>
+            </tbody>
+            <tfoot>
+               <tr>
+                  <td colspan="4">Programul poate suferi modificări în timpul sărbătorilor legale.</td>
+               </tr>
+            </tfoot>
+         </table>
       </div>
    </div>
 
