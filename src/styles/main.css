@@ -161,7 +161,7 @@ header {
       flex-direction: column;
       align-items: flex-end;
 
-      >p:first-of-type {
+      >q:first-of-type {
          margin: 0;
          font-style: italic;
       }
