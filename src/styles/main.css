@@ -246,7 +246,7 @@ header {
    }
 }
 
-#yt-embed-container {
+.yt-embed-container {
    .iframe-controls {
       padding: 20px 0;
 
