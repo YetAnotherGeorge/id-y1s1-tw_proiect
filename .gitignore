@@ -1,0 +1,4 @@
+# Do not push big 4k video to repo
+*.mov 
+# Ignore Photoshop files
+*.psd
