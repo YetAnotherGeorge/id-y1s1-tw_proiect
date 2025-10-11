@@ -285,13 +285,24 @@ header {
 footer {
    background-color: #2d2d2d;
    height: 60px;
-   padding: 10px;
+   padding: 10px 20px;
    position: relative;
    border-top: 2px solid #404040;
    color: #e0e0e0;
    display: flex;
    align-items: center;
-   justify-content: center;
-}
+   justify-content: space-between;
 
+   .back-to-top {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 15px;
+      border-radius: 5px;
+   }
+   .back-to-top:hover {
+      background-color: #404040;
+      color: #ffffff;
+   }
+}
 /* #endregion */
