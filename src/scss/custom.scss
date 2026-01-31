@@ -1,0 +1,88 @@
+// Custom Bootstrap build with bespoke theme colors and sizing
+
+@use "sass:map";
+
+// Color palette (two themed backgrounds via primary/secondary and supporting colors)
+$theme-colors: (
+  "primary": #f08a24,
+  "secondary": #1d2a44,
+  "success": #28b487,
+  "info": #5dade2,
+  "warning": #f7d046,
+  "danger": #e74c3c,
+  "light": #f5f7fb,
+  "dark": #0d1117
+);
+
+$body-bg: #0b0d11;
+$body-color: #e7ecf5;
+$card-bg: #111722;
+$navbar-dark-bg: map.get($theme-colors, "secondary");
+
+// Typography
+$font-family-sans-serif: "Poppins", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 700;
+$h1-font-size: 2.6rem;
+$h2-font-size: 2.1rem;
+$h3-font-size: 1.8rem;
+
+// Radius and spacing
+$border-radius: 0.85rem;
+$border-radius-lg: 1.1rem;
+$border-radius-sm: 0.65rem;
+$btn-border-radius: 0.75rem;
+$btn-padding-y: 0.55rem;
+$btn-padding-x: 1.35rem;
+
+// Breakpoints (custom md and lg)
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 880px,
+  lg: 1240px,
+  xl: 1400px,
+  xxl: 1600px
+);
+
+// Extra variable tweak
+$input-btn-font-size: 1rem;
+
+@use "bootstrap/scss/bootstrap";
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(240, 138, 36, 0.2), rgba(29, 42, 68, 0.4));
+  border: 1px solid #f08a24;
+  border-radius: 8px;
+  padding: 8px 0;
+  min-height: 36px;
+
+  .ticker-track {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    animation: ticker-move 25s linear infinite;
+    will-change: transform;
+  }
+
+  .ticker-item {
+    color: #f7d046;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+}
+
+@keyframes ticker-move {
+  0% {
+    transform: translate(100%, -50%);
+  }
+  100% {
+    transform: translate(-100%, -50%);
+  }
+}

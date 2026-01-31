@@ -2,6 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import * as sass from 'sass';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,16 +11,21 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 const obGlobal = {
-   obErori: null
+   obErori: null,
+   folderScss: path.join(__dirname, 'src', 'scss'),
+   folderCss: path.join(__dirname, 'src', 'styles')
 };
 
-const vect_foldere = [ 'temp' ];
+const vect_foldere = [ 'temp', 'backup' ];
 vect_foldere.forEach(numeFolder => {
    const caleFolder = path.join(__dirname, numeFolder);
    if (!fs.existsSync(caleFolder)) {
       fs.mkdirSync(caleFolder, { recursive: true });
    }
 });
+
+fs.mkdirSync(obGlobal.folderScss, { recursive: true });
+fs.mkdirSync(obGlobal.folderCss, { recursive: true });
 
 // Static assets served from ./src (but don't auto-serve index.html so EJS routes handle '/')
 app.use(express.static(path.join(__dirname, 'src'), { index: false }));
@@ -101,6 +107,66 @@ const renderWithFallback = (res, view, locals = {}) => {
    });
 };
 
+const copiazaBackupCss = (caleCss) => {
+   if (!fs.existsSync(caleCss)) return;
+   try {
+      const relativ = path.relative(obGlobal.folderCss, caleCss);
+      const destinatie = path.join(__dirname, 'backup', 'resurse', 'css', relativ);
+      fs.mkdirSync(path.dirname(destinatie), { recursive: true });
+      fs.copyFileSync(caleCss, destinatie);
+   } catch (err) {
+      console.error('Eroare copiere CSS în backup:', err);
+   }
+};
+
+const compileazaScss = (caleScss, caleCss) => {
+   const caleScssAbs = path.isAbsolute(caleScss)
+      ? caleScss
+      : path.join(obGlobal.folderScss, caleScss);
+
+   const cssImplicit = `${ path.parse(caleScssAbs).name }.css`;
+   const caleCssAbs = caleCss
+      ? (path.isAbsolute(caleCss) ? caleCss : path.join(obGlobal.folderCss, caleCss))
+      : path.join(obGlobal.folderCss, cssImplicit);
+
+   copiazaBackupCss(caleCssAbs);
+
+   try {
+      const rezultat = sass.compile(caleScssAbs, {
+         style: 'expanded',
+         loadPaths: [ path.join(__dirname, 'node_modules') ],
+         quietDeps: true
+      });
+      fs.mkdirSync(path.dirname(caleCssAbs), { recursive: true });
+      fs.writeFileSync(caleCssAbs, rezultat.css);
+      console.log(`Compilat SCSS: ${ caleScssAbs } -> ${ caleCssAbs }`);
+   } catch (err) {
+      console.error(`Eroare la compilarea SCSS ${ caleScssAbs }:`, err);
+   }
+};
+
+const compileazaToateScss = () => {
+   try {
+      const fisiere = fs.readdirSync(obGlobal.folderScss);
+      fisiere.filter(f => f.endsWith('.scss')).forEach(f => compileazaScss(f));
+   } catch (err) {
+      console.error('Eroare la compilarea inițială SCSS:', err);
+   }
+};
+
+const urmaresteScss = () => {
+   try {
+      fs.watch(obGlobal.folderScss, (eventType, filename) => {
+         if (!filename || !filename.endsWith('.scss')) return;
+         const caleCompleta = path.join(obGlobal.folderScss, filename);
+         if (!fs.existsSync(caleCompleta)) return;
+         compileazaScss(caleCompleta);
+      });
+   } catch (err) {
+      console.error('Eroare la urmărirea folderului SCSS:', err);
+   }
+};
+
 app.get('/favicon.ico', (_req, res) => {
    res.sendFile(path.join(__dirname, 'src', 'res', 'img', 'favicon', 'favicon.ico'));
 });
@@ -134,6 +200,8 @@ app.get(/.*/, (req, res) => {
 
 app.listen(PORT, () => {
    initErori();
+   compileazaToateScss();
+   urmaresteScss();
    console.log(`Server running at http://localhost:${ PORT }`);
    console.log(`__dirname: ${ __dirname }`);
    console.log(`__filename: ${ __filename }`);

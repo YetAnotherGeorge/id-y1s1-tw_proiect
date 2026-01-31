@@ -27,6 +27,8 @@
   "homepage": "https://github.com/YetAnotherGeorge/id-y1s1-tw_proiect#readme",
   "dependencies": {
     "ejs": "^4.0.1",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "sass": "^1.70.0",
+    "bootstrap": "^5.3.3"
   }
 }
