@@ -1,9 +1,17 @@
-const path = require('path');
-const fs = require('fs');
-const express = require('express');
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
+const obGlobal = {
+   obErori: null
+};
 
 // Static assets served from ./src
 app.use(express.static(path.join(__dirname, 'src')));
@@ -12,27 +20,55 @@ app.use(express.static(path.join(__dirname, 'src')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-const eroriConfig = JSON.parse(
-   fs.readFileSync(path.join(__dirname, 'erori.json'), 'utf-8')
-);
-
-const buildErrorPayload = (code, detalii) => {
-   const match = (eroriConfig.info_erori || []).find(e => `${ e.identificator }` === `${ code }`);
-   const base = eroriConfig.cale_baza || '';
-   const chosen = match || eroriConfig.eroare_default || {};
-
-   return {
-      titlu: chosen.titlu || 'Eroare',
-      text: chosen.text || 'A apărut o eroare.',
-      imagine: chosen.imagine ? `${ base.replace(/\/$/, '') }/${ chosen.imagine.replace(/^\//, '') }` : undefined,
-      detalii,
-      statusCode: chosen.status ? Number(chosen.identificator) || 500 : 200
-   };
+const normalizaImagine = (base, img) => {
+   if (!img) return undefined;
+   if (img.startsWith('http://') || img.startsWith('https://')) return img;
+   if (img.startsWith('/')) return img;
+   return `${ base.replace(/\/$/, '') }/${ img.replace(/^\//, '') }`;
 };
 
-const renderError = (res, code, detalii) => {
-   const payload = buildErrorPayload(code, detalii);
-   res.status(payload.statusCode).render('pagini/eroare', payload, (err, html) => {
+const initErori = () => {
+   try {
+      const json = JSON.parse(fs.readFileSync(path.join(__dirname, 'erori.json'), 'utf-8'));
+      const base = json.cale_baza || '';
+      const info_erori = (json.info_erori || []).map(e => ({
+         ...e,
+         imagine: normalizaImagine(base, e.imagine)
+      }));
+      const eroare_default = json.eroare_default ? {
+         ...json.eroare_default,
+         imagine: normalizaImagine(base, json.eroare_default.imagine)
+      } : {};
+      obGlobal.obErori = { ...json, cale_baza: base, info_erori, eroare_default };
+   } catch (err) {
+      console.error('initErori a eșuat:', err);
+      obGlobal.obErori = {
+         cale_baza: '',
+         eroare_default: { titlu: 'Eroare', text: 'A apărut o problemă.', imagine: undefined },
+         info_erori: []
+      };
+   }
+};
+
+const afisareEroare = (res, identificator, titlu, text, imagine, detalii) => {
+   const cfg = obGlobal.obErori || {};
+   const base = cfg.cale_baza || '';
+   const gasita = identificator !== undefined && identificator !== null
+      ? (cfg.info_erori || []).find(e => `${ e.identificator }` === `${ identificator }`)
+      : null;
+   const fallback = cfg.eroare_default || {};
+   const sursa = gasita || fallback;
+
+   const payload = {
+      titlu: titlu || sursa.titlu || 'Eroare',
+      text: text || sursa.text || 'A apărut o eroare.',
+      imagine: normalizaImagine(base, imagine || sursa.imagine),
+      detalii
+   };
+
+   const statusCode = sursa.status ? Number(sursa.identificator) || 500 : 200;
+
+   res.status(statusCode).render('pagini/eroare', payload, (err, html) => {
       if (err) return res.status(500).send('Eroare server');
       res.send(html);
    });
@@ -43,9 +79,9 @@ const renderWithFallback = (res, view, locals = {}) => {
       if (err) {
          const message = err.message || '';
          if (message.startsWith('Failed to lookup view')) {
-            return renderError(res, 404);
+            return afisareEroare(res, 404);
          }
-         return renderError(res, 500, message);
+         return afisareEroare(res, 500, undefined, undefined, undefined, message);
       }
 
       res.send(html);
@@ -63,6 +99,7 @@ app.get(/.*/, (req, res) => {
 });
 
 app.listen(PORT, () => {
+   initErori();
    console.log(`Server running at http://localhost:${ PORT }`);
    console.log(`__dirname: ${ __dirname }`);
    console.log(`__filename: ${ __filename }`);
