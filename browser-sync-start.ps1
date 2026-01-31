@@ -1,0 +1,1 @@
+browser-sync start --server src --files 'src/**/*.{html,css,js}' --no-open
