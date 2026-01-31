@@ -2,3 +2,6 @@
 *.mov 
 # Ignore Photoshop files
 *.psd
+
+node_modules/
+package-lock.json

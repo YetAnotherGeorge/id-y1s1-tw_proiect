@@ -1,0 +1,32 @@
+{
+  "name": "anvelomax-site",
+  "version": "1.0.0",
+  "description": "Site demo AnveloMax cu server Express si EJS",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YetAnotherGeorge/id-y1s1-tw_proiect.git"
+  },
+  "keywords": [
+    "anvelope",
+    "anvelomax",
+    "tehnici-web"
+  ],
+  "author": "Legun George",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "live": "npx browser-sync start --server \"src\" --files \"src/**/*.*\" --port 3000 --no-open --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bugs": {
+    "url": "https://github.com/YetAnotherGeorge/id-y1s1-tw_proiect/issues"
+  },
+  "homepage": "https://github.com/YetAnotherGeorge/id-y1s1-tw_proiect#readme",
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^5.2.1"
+  }
+}
