@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<%- include('../fragmente/head') %>
+</head>
+<body>
+<%- include('../fragmente/header') %>
+
+<div class="content main-body-tile-container">
+   <h2 class="label-h2">Eroare server</h2>
+   <p>A apărut o eroare la randare.</p>
+   <% if (typeof eroare !== 'undefined' && eroare) { %>
+      <pre style="white-space: pre-wrap; word-break: break-word;"><%= eroare %></pre>
+   <% } %>
+</div>
+
+<%- include('../fragmente/footer') %>
+</body>
+</html>

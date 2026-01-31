@@ -1,5 +1,4 @@
 const path = require('path');
-const fs = require('fs');
 const express = require('express');
 
 const app = express();
@@ -12,20 +11,41 @@ app.use(express.static(path.join(__dirname, 'src')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+const renderWithFallback = (res, view, locals = {}) => {
+   res.render(view, locals, (err, html) => {
+      if (err) {
+         const message = err.message || '';
+
+         if (message.startsWith('Failed to lookup view')) {
+            return res.status(404).render('pagini/404', { title: 'Pagina nu a fost gasita' }, (err404, html404) => {
+               if (err404) {
+                  return res.status(500).render('pagini/500', { title: 'Eroare server', eroare: err404.message }, (err500, html500) => {
+                     if (err500) return res.status(500).send('Eroare server');
+                     res.send(html500);
+                  });
+               }
+               res.send(html404);
+            });
+         }
+
+         return res.status(500).render('pagini/500', { title: 'Eroare server', eroare: message }, (err500, html500) => {
+            if (err500) return res.status(500).send('Eroare server');
+            res.send(html500);
+         });
+      }
+
+      res.send(html);
+   });
+};
+
 app.get([ '/', '/index', '/home' ], (_req, res) => {
-   res.render('pagini/index', { title: 'AnveloMax' });
+   renderWithFallback(res, 'pagini/index', { title: 'AnveloMax' });
 });
 
 app.get(/.*/, (req, res) => {
    const requested = (req.path || '').replace(/^\/+|\/+$/g, '') || 'index';
    const page = requested.split('/')[ 0 ];
-   const viewFile = path.join(__dirname, 'views', 'pagini', `${ page }.ejs`);
-
-   if (fs.existsSync(viewFile)) {
-      return res.render(`pagini/${ page }`, { title: page });
-   }
-
-   res.status(404).render('pagini/404', { title: 'Pagina nu a fost gasita' });
+   renderWithFallback(res, `pagini/${ page }`, { title: page });
 });
 
 app.listen(PORT, () => {
