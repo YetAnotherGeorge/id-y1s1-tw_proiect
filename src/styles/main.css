@@ -1,4 +1,16 @@
-/* #region Remove Padding from header, content, footer, set fonts */
+/* #region Global spacing & typography */
+:root {
+   --page-x-padding-large: 72px;
+   --page-x-padding-medium: 48px;
+   --page-x-padding-small: 22px;
+   --page-x-padding: var(--page-x-padding-large);
+
+   --section-gap-large: 26px;
+   --section-gap-medium: 18px;
+   --section-gap-small: 12px;
+   --section-gap: var(--section-gap-large);
+}
+
 body {
    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
    font-size: 16px;
@@ -13,7 +25,6 @@ footer {
    margin: 0;
    padding: 0;
 }
-
 /* #endregion */
 
 /* #region Header */
@@ -24,6 +35,8 @@ header {
    justify-content: center;
    border-bottom: 2px solid #404040;
    align-items: center;
+   padding-inline: var(--page-x-padding);
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 
    .header-brand {
       display: flex;
@@ -84,8 +97,12 @@ header {
 /* #region Main Content */
 .content {
    background-color: #1a1a1a;
-   padding: 10px;
+   padding: 18px var(--page-x-padding);
    min-height: calc(100vh - 181px);
+   display: grid;
+   grid-template-columns: 1fr;
+   grid-gap: var(--section-gap);
+   gap: var(--section-gap);
 }
 
 /* Container with welcome image and title */
@@ -326,10 +343,11 @@ header {
 footer {
    background-color: #2d2d2d;
    height: auto;
-   padding: 14px 20px 32px;
+   padding: 18px var(--page-x-padding) 32px;
    position: relative;
    border-top: 2px solid #404040;
    color: #e0e0e0;
+   box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.35);
 
    #footer-row-1 {
       display: flex;
@@ -361,6 +379,42 @@ footer {
       display: flex;
       flex-direction: column;
       gap: 15px;
+   }
+}
+/* #endregion */
+
+/* #region Grid elements styling */
+.main-body-tile-container {
+   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+   margin: 0;
+}
+
+#welcome-container,
+#pdf-embed-container,
+#image-map-container,
+.yt-embed-container,
+#schedule-container,
+#faq-container,
+#evenimente,
+#products-area,
+#resizable-image-container {
+   border: 1px solid #404040;
+   border-radius: 10px;
+}
+/* #endregion */
+
+/* #region Responsive spacing */
+@media (max-width: 1100px) {
+   :root {
+      --page-x-padding: var(--page-x-padding-medium);
+      --section-gap: var(--section-gap-medium);
+   }
+}
+
+@media (max-width: 720px) {
+   :root {
+      --page-x-padding: var(--page-x-padding-small);
+      --section-gap: var(--section-gap-small);
    }
 }
 /* #endregion */
