@@ -169,6 +169,14 @@ header {
          color: rgb(58, 207, 58);
       }
    }
+
+   .user-meta {
+      color: #e0e0e0;
+      margin: 8px 0 10px;
+      font-size: 0.95em;
+      align-self: flex-start;
+      padding-left: 10px;
+   }
 }
 
 /* #endregion */

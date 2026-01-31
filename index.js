@@ -13,8 +13,21 @@ const obGlobal = {
    obErori: null
 };
 
-// Static assets served from ./src
-app.use(express.static(path.join(__dirname, 'src')));
+const vect_foldere = [ 'temp' ];
+vect_foldere.forEach(numeFolder => {
+   const caleFolder = path.join(__dirname, numeFolder);
+   if (!fs.existsSync(caleFolder)) {
+      fs.mkdirSync(caleFolder, { recursive: true });
+   }
+});
+
+// Static assets served from ./src (but don't auto-serve index.html so EJS routes handle '/')
+app.use(express.static(path.join(__dirname, 'src'), { index: false }));
+
+app.use((req, res, next) => {
+   res.locals.clientIp = req.ip;
+   next();
+});
 
 // Optional view engine setup for future EJS templates
 app.set('view engine', 'ejs');
@@ -87,6 +100,27 @@ const renderWithFallback = (res, view, locals = {}) => {
       res.send(html);
    });
 };
+
+app.get('/favicon.ico', (_req, res) => {
+   res.sendFile(path.join(__dirname, 'src', 'res', 'img', 'favicon', 'favicon.ico'));
+});
+
+app.get(/^\/resurse(\/.*)?$/, (req, res, next) => {
+   const requestedPath = req.path || '';
+   const basename = path.basename(requestedPath);
+   const endsWithSlash = requestedPath.endsWith('/');
+   const hasExtension = basename.includes('.') && !endsWithSlash;
+
+   if (endsWithSlash || !hasExtension) {
+      return afisareEroare(res, 403);
+   }
+
+   return next();
+});
+
+app.get(/\.ejs$/, (_req, res) => {
+   afisareEroare(res, 400);
+});
 
 app.get([ '/', '/index', '/home' ], (_req, res) => {
    renderWithFallback(res, 'pagini/index', { title: 'AnveloMax' });
