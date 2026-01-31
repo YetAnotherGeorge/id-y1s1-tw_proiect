@@ -1,4 +1,5 @@
 const path = require('path');
+const fs = require('fs');
 const express = require('express');
 
 const app = express();
@@ -11,27 +12,40 @@ app.use(express.static(path.join(__dirname, 'src')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+const eroriConfig = JSON.parse(
+   fs.readFileSync(path.join(__dirname, 'erori.json'), 'utf-8')
+);
+
+const buildErrorPayload = (code, detalii) => {
+   const match = (eroriConfig.info_erori || []).find(e => `${ e.identificator }` === `${ code }`);
+   const base = eroriConfig.cale_baza || '';
+   const chosen = match || eroriConfig.eroare_default || {};
+
+   return {
+      titlu: chosen.titlu || 'Eroare',
+      text: chosen.text || 'A apărut o eroare.',
+      imagine: chosen.imagine ? `${ base.replace(/\/$/, '') }/${ chosen.imagine.replace(/^\//, '') }` : undefined,
+      detalii,
+      statusCode: chosen.status ? Number(chosen.identificator) || 500 : 200
+   };
+};
+
+const renderError = (res, code, detalii) => {
+   const payload = buildErrorPayload(code, detalii);
+   res.status(payload.statusCode).render('pagini/eroare', payload, (err, html) => {
+      if (err) return res.status(500).send('Eroare server');
+      res.send(html);
+   });
+};
+
 const renderWithFallback = (res, view, locals = {}) => {
    res.render(view, locals, (err, html) => {
       if (err) {
          const message = err.message || '';
-
          if (message.startsWith('Failed to lookup view')) {
-            return res.status(404).render('pagini/404', { title: 'Pagina nu a fost gasita' }, (err404, html404) => {
-               if (err404) {
-                  return res.status(500).render('pagini/500', { title: 'Eroare server', eroare: err404.message }, (err500, html500) => {
-                     if (err500) return res.status(500).send('Eroare server');
-                     res.send(html500);
-                  });
-               }
-               res.send(html404);
-            });
+            return renderError(res, 404);
          }
-
-         return res.status(500).render('pagini/500', { title: 'Eroare server', eroare: message }, (err500, html500) => {
-            if (err500) return res.status(500).send('Eroare server');
-            res.send(html500);
-         });
+         return renderError(res, 500, message);
       }
 
       res.send(html);

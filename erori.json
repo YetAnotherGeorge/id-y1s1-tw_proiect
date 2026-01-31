@@ -1,0 +1,24 @@
+{
+   "cale_baza": "/res/img",
+   "eroare_default": {
+      "titlu": "Eroare",
+      "text": "A apărut o problemă neașteptată.",
+      "imagine": "logo/logo-1000x1000.png"
+   },
+   "info_erori": [
+      {
+         "identificator": 404,
+         "status": true,
+         "titlu": "Pagina nu a fost găsită",
+         "text": "Resursa solicitată nu există sau a fost mutată.",
+         "imagine": "offroad-4695355_1920.jpg"
+      },
+      {
+         "identificator": 500,
+         "status": true,
+         "titlu": "Eroare internă",
+         "text": "A apărut o eroare la procesarea cererii.",
+         "imagine": "garage-6620922_1920.jpg"
+      }
+   ]
+}

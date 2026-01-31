@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<%- include('../fragmente/head') %>
+</head>
+<body>
+<%- include('../fragmente/header') %>
+
+<div class="content main-body-tile-container">
+   <h2 class="label-h2"><%= titlu %></h2>
+   <p><%= text %></p>
+   <% if (typeof imagine !== 'undefined' && imagine) { %>
+      <img src="<%= imagine %>" alt="Eroare" style="max-width: 100%; height: auto; border-radius: 10px;" />
+   <% } %>
+   <% if (typeof detalii !== 'undefined' && detalii) { %>
+      <pre style="white-space: pre-wrap; word-break: break-word;"><%= detalii %></pre>
+   <% } %>
+</div>
+
+<%- include('../fragmente/footer') %>
+</body>
+</html>
