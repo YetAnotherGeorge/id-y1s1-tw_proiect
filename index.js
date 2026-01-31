@@ -12,7 +12,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'src', 'index.html'));
+  res.render('pagini/index', { title: 'AnveloMax' });
 });
 
 app.listen(PORT, () => {
