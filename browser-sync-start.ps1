@@ -1,1 +1,1 @@
-browser-sync start --server src --files 'src/**/*.{html,css,js}' --no-open
+npx browser-sync start --server "src" --files "src/**/*.*" --port 3000 --no-open --watch
