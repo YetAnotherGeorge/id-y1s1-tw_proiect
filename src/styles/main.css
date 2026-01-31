@@ -21,7 +21,74 @@
    --media-min-width-medium: 180px;
    --media-min-width-small: 140px;
    --media-min-width: var(--media-min-width-large);
+
+   --reset-list-indent: 1.25rem;
+   --reset-table-border: 0.0625rem;
+   --reset-table-radius: 0.5rem;
+   --reset-accent: #ffea38;
+   --reset-muted: #c2c2c2;
 }
+
+/* #region Reset */
+*, *::before, *::after {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+html {
+   font-size: 16px;
+}
+
+body {
+   line-height: 1.5;
+   text-rendering: optimizeLegibility;
+   -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+   display: block;
+   max-width: 100%;
+}
+
+ul, ol {
+   list-style-position: outside;
+   margin-left: var(--reset-list-indent);
+   color: var(--reset-muted);
+}
+
+strong, b {
+   font-weight: 700;
+   color: #ffffff;
+}
+
+em, i {
+   font-style: italic;
+   color: var(--reset-muted);
+}
+
+table {
+   border-collapse: collapse;
+   border-spacing: 0;
+   width: 100%;
+   border: var(--reset-table-border) solid #404040;
+   border-radius: var(--reset-table-radius);
+   overflow: hidden;
+}
+
+th, td {
+   padding: 0.5rem 0.75rem;
+}
+
+thead th {
+   background: #2d2d2d;
+   color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+   background: #222222;
+}
+/* #endregion */
 
 body {
    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
