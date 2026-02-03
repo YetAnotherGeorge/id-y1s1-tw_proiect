@@ -4,4 +4,5 @@
 *.psd
 
 node_modules/
+backup/
 package-lock.json
