@@ -30,6 +30,7 @@ fs.mkdirSync(obGlobal.folderCss, { recursive: true });
 // Static assets served from ./src (but don't auto-serve index.html so EJS routes handle '/')
 app.use(express.static(path.join(__dirname, 'src'), { index: false }));
 
+// inject ip
 app.use((req, res, next) => {
    res.locals.clientIp = req.ip;
    next();
@@ -94,6 +95,7 @@ const afisareEroare = (res, identificator, titlu, text, imagine, detalii) => {
 };
 
 const renderWithFallback = (res, view, locals = {}) => {
+   console.log(`Rendering view: ${ view } with locals:`, locals);
    res.render(view, locals, (err, html) => {
       if (err) {
          const message = err.message || '';
@@ -189,6 +191,7 @@ app.get(/\.ejs$/, (_req, res) => {
 });
 
 app.get([ '/', '/index', '/home' ], (_req, res) => {
+   console.log('Răspundem la /, /index sau /home');
    renderWithFallback(res, 'pagini/index', { title: 'AnveloMax' });
 });
 

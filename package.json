@@ -18,8 +18,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node index.js",
-    "live": "npx browser-sync start --server \"src\" --files \"src/**/*.*\" --port 3000 --no-open --watch",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev:static-files": "npx browser-sync start --server \"src\" --files \"src/**/*.*\" --port 3000 --no-ui --no-open --watch",
+    "dev:test": "echo \"Error: no test specified\" && exit 1"
   },
   "bugs": {
     "url": "https://github.com/YetAnotherGeorge/id-y1s1-tw_proiect/issues"
